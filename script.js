@@ -85,17 +85,33 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const SVG_EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+    const SVG_EYE_OFF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+    const SVG_MUTED = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+    const SVG_SOUND = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+    const SVG_PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+    const SVG_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
+
+    function safeParseJSON(raw, fallback) {
+        if (!raw) return fallback;
+        try {
+            return JSON.parse(raw);
+        } catch (err) {
+            return fallback;
+        }
+    }
+
     /* PASSWORD SHOW / HIDE TOGGLE */
     document.querySelectorAll(".pwd-toggle").forEach(btn => {
         btn.addEventListener("click", () => {
-            const input = btn.closest(".input-with-icon").querySelector("input");
+            const input = btn.closest(".input-with-icon")?.querySelector("input");
             if (input) {
                 if (input.type === "password") {
                     input.type = "text";
-                    btn.textContent = "🔒";
+                    btn.innerHTML = SVG_EYE_OFF;
                 } else {
                     input.type = "password";
-                    btn.textContent = "👁️";
+                    btn.innerHTML = SVG_EYE;
                 }
             }
         });
@@ -196,7 +212,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Checkout Modal open
     if (openCheckoutBtn) {
         openCheckoutBtn.addEventListener("click", () => {
-            let currentCart = JSON.parse(localStorage.getItem("thunderGearCart") || "[]");
+            let currentCart = safeParseJSON(localStorage.getItem("thunderGearCart"), []);
+            if (!Array.isArray(currentCart)) currentCart = [];
             if (currentCart.length === 0) {
                 showToast("⚠️ Your battle cart is empty! Add gear first.");
                 return;
@@ -246,9 +263,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const DB_KEY = "thunderGearDB";
 
     function getDB() {
-        const data = localStorage.getItem(DB_KEY);
-        if (data) {
-            return JSON.parse(data);
+        const parsed = safeParseJSON(localStorage.getItem(DB_KEY), null);
+        if (parsed && Array.isArray(parsed.users)) {
+            return parsed;
         }
         // Initialize empty database structure
         const emptyDB = {
@@ -264,9 +281,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function saveDB(db) {
         db.totalUsers = db.users.length;
         localStorage.setItem(DB_KEY, JSON.stringify(db));
-        // Log full JSON to console for viewing
-        console.log("📦 Thunder Gear Database (JSON):");
-        console.log(JSON.stringify(db, null, 2));
     }
 
     function generateId() {
@@ -373,26 +387,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // === Update header login button after login/signup ===
     function updateLoginState(email) {
-        const username = email.split("@")[0];
+        const username = String(email || "").split("@")[0];
         document.querySelectorAll(".login-btn, #header-login-btn").forEach(btn => {
-            btn.innerHTML = `
-                <span class="login-status-dot" style="background:#00ffaa; box-shadow:0 0 6px #00ffaa;"></span>
-                <span>${username}</span>
-            `;
+            btn.textContent = "";
+            const dot = document.createElement("span");
+            dot.className = "login-status-dot";
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = username;
+            btn.append(dot, nameSpan);
             btn.classList.add("logged-in");
             btn.title = `Signed in as ${email} (Click to manage account)`;
         });
     }
 
     // === Restore session on page load ===
-    const session = JSON.parse(localStorage.getItem("thunderGearSession") || "null");
-    if (session) {
+    const session = safeParseJSON(localStorage.getItem("thunderGearSession"), null);
+    if (session && session.email) {
         updateLoginState(session.email);
     }
-
-    // Log current DB on page load
-    console.log("📦 Thunder Gear Database loaded:");
-    console.log(JSON.stringify(getDB(), null, 2));
 
     /* PRODUCT FILTER TABS & CATEGORY FILTER */
     const filterTabs = document.querySelectorAll(".filter-tab");
@@ -513,8 +525,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const buyButtons = document.querySelectorAll(".buy-now");
 
-    // Initialize cart from storage
-    let cart = JSON.parse(localStorage.getItem("thunderGearCart") || "[]");
+    // Initialize cart from storage safely
+    let cart = safeParseJSON(localStorage.getItem("thunderGearCart"), []);
+    if (!Array.isArray(cart)) cart = [];
     updateCartIcon();
 
     function updateCartIcon() {
@@ -582,19 +595,44 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         cart.forEach((item, index) => {
-            total += parsePrice(item.price);
+            total += parsePrice(String(item.price || "0"));
 
             const itemEl = document.createElement("div");
             itemEl.className = "cart-item";
-            itemEl.innerHTML = `
-                <img src="${item.image}" alt="${item.name}">
-                <div class="cart-item-details">
-                    <h3>${item.name}</h3>
-                    <p>${item.desc}</p>
-                    <div class="item-price">${item.price}</div>
-                </div>
-                <button class="remove-btn" data-index="${index}">Remove ✕</button>
-            `;
+
+            const img = document.createElement("img");
+            const safeSrc = String(item.image || "Assets/products1.png");
+            img.src = /^(https?:|Assets\/|\/)/i.test(safeSrc) ? safeSrc : "Assets/products1.png";
+            img.alt = String(item.name || "Gaming Gear");
+
+            const details = document.createElement("div");
+            details.className = "cart-item-details";
+
+            const title = document.createElement("h3");
+            title.textContent = String(item.name || "Gaming Gear");
+
+            const desc = document.createElement("p");
+            desc.textContent = String(item.desc || "");
+
+            const priceEl = document.createElement("div");
+            priceEl.className = "item-price";
+            priceEl.textContent = String(item.price || "₹0");
+
+            details.append(title, desc, priceEl);
+
+            const removeBtn = document.createElement("button");
+            removeBtn.className = "remove-btn";
+            removeBtn.type = "button";
+            removeBtn.textContent = "Remove";
+            removeBtn.addEventListener("click", () => {
+                cart.splice(index, 1);
+                localStorage.setItem("thunderGearCart", JSON.stringify(cart));
+                updateCartIcon();
+                renderCart();
+                showToast("Item removed from cart");
+            });
+
+            itemEl.append(img, details, removeBtn);
             cartItemsContainer.appendChild(itemEl);
         });
 
@@ -602,20 +640,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const formattedTotal = "₹" + total.toLocaleString("en-IN");
         if (cartSubtotal) cartSubtotal.textContent = formattedTotal;
         if (cartTotal) cartTotal.textContent = formattedTotal;
-
-        // Add remove handlers
-        setTimeout(() => {
-            document.querySelectorAll(".remove-btn").forEach(btn => {
-                btn.addEventListener("click", (e) => {
-                    const index = parseInt(e.target.getAttribute("data-index"));
-                    cart.splice(index, 1);
-                    localStorage.setItem("thunderGearCart", JSON.stringify(cart));
-                    updateCartIcon();
-                    renderCart();
-                    showToast("🗑️ Item removed from cart");
-                });
-            });
-        }, 0);
     }
 
     // Initial render if on cart page
@@ -653,9 +677,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 video.muted = !video.muted;
                 const icon = btn.querySelector(".sound-icon");
                 if (icon) {
-                    icon.textContent = video.muted ? "🔇" : "🔊";
+                    icon.innerHTML = video.muted ? SVG_MUTED : SVG_SOUND;
                 }
-                showToast(video.muted ? "🔇 Video muted" : "🔊 Video unmuted");
+                showToast(video.muted ? "Video muted" : "Video unmuted");
             }
         });
     });
@@ -666,13 +690,19 @@ document.addEventListener("DOMContentLoaded", () => {
             const video = document.getElementById(videoId);
             if (video) {
                 if (video.paused) {
-                    video.play();
+                    const playPromise = video.play();
                     const icon = btn.querySelector(".play-icon");
-                    if (icon) icon.textContent = "⏸️";
+                    if (playPromise && typeof playPromise.then === "function") {
+                        playPromise.then(() => {
+                            if (icon) icon.innerHTML = SVG_PAUSE;
+                        }).catch(() => {});
+                    } else if (icon) {
+                        icon.innerHTML = SVG_PAUSE;
+                    }
                 } else {
                     video.pause();
                     const icon = btn.querySelector(".play-icon");
-                    if (icon) icon.textContent = "▶️";
+                    if (icon) icon.innerHTML = SVG_PLAY;
                 }
             }
         });

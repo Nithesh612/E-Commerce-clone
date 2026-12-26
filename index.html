@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
@@ -10,22 +10,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Rajdhani:wght@600;700&display=swap"
     rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brandPurple: '#6c5ce7',
-            brandCyan: '#00c2ff',
-            brandDark: '#08070d',
-          }
-        }
-      }
-    }
-  </script>
   <link href='style.css' rel='stylesheet'>
-  <link rel="icon" href="Assets/logo.png" type="icon">
+  <link rel="icon" href="Assets/logo.png" type="image/png">
 </head>
 
 <body>
@@ -59,7 +45,7 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="product-search-input" placeholder="Search gear (Mice, Keys...)" autocomplete="off">
+          <input type="text" id="product-search-input" aria-label="Search products" placeholder="Search gear (Mice, Keys...)" autocomplete="off">
           <span class="search-shortcut">⌘K</span>
         </div>
 
@@ -157,8 +143,8 @@
 
         <!-- Product 1 -->
         <div class="product-card" data-category="mouse">
-          <div class="card-badge badge-hot">🔥 BESTSELLER</div>
-          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist">♥</button>
+          <div class="card-badge badge-hot">BESTSELLER</div>
+          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
           <div class="card-image-wrap">
             <img src="Assets/products1.png" alt="Razer Viper Mini Signature">
           </div>
@@ -194,8 +180,8 @@
 
         <!-- Product 2 -->
         <div class="product-card" data-category="mouse">
-          <div class="card-badge badge-sale">⚡ 35% OFF</div>
-          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist">♥</button>
+          <div class="card-badge badge-sale">35% OFF</div>
+          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
           <div class="card-image-wrap">
             <img src="Assets/products2.png" alt="Logitech G502 X Lightspeed">
           </div>
@@ -231,8 +217,8 @@
 
         <!-- Product 3 -->
         <div class="product-card" data-category="controller">
-          <div class="card-badge badge-limited">🕷️ LIMITED EDITION</div>
-          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist">♥</button>
+          <div class="card-badge badge-limited">LIMITED EDITION</div>
+          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
           <div class="card-image-wrap">
             <img src="Assets/soiderman.png" alt="Sony Spider-Man 2 Wireless Controller">
           </div>
@@ -250,7 +236,7 @@
                 <span class="original-price">₹6,990</span>
                 <span class="price">₹5,800</span>
               </div>
-              <span class="stock-tag in-stock">● Low Stock</span>
+              <span class="stock-tag low-stock">Low Stock</span>
             </div>
             <div class="card-actions">
               <button class="buy-now" data-id="sony-spiderman-controller">
@@ -268,8 +254,8 @@
 
         <!-- Product 4 -->
         <div class="product-card" data-category="mouse">
-          <div class="card-badge badge-new">✨ PRO EDITION</div>
-          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist">♥</button>
+          <div class="card-badge badge-new">PRO EDITION</div>
+          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
           <div class="card-image-wrap">
             <img src="Assets/products4.png" alt="Logitech G502 X Hero">
           </div>
@@ -305,8 +291,8 @@
 
         <!-- Product 5 -->
         <div class="product-card" data-category="controller">
-          <div class="card-badge badge-hot">🎮 TOP RATED</div>
-          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist">♥</button>
+          <div class="card-badge badge-hot">TOP RATED</div>
+          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
           <div class="card-image-wrap">
             <img src="Assets/product3.png" alt="Microsoft Xbox Elite Controller">
           </div>
@@ -342,8 +328,8 @@
 
         <!-- Product 6: Keyboard -->
         <div class="product-card" data-category="keyboard">
-          <div class="card-badge badge-new">⚡ RGB OPTICAL</div>
-          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist">♥</button>
+          <div class="card-badge badge-new">RGB OPTICAL</div>
+          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
           <div class="card-image-wrap">
             <img src="Assets/key.png" alt="ThunderStrike RGB Mechanical Keyboard">
           </div>
@@ -379,8 +365,8 @@
 
         <!-- Product 7: Audio -->
         <div class="product-card" data-category="audio">
-          <div class="card-badge badge-sale">🎧 7.1 SPATIAL</div>
-          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist">♥</button>
+          <div class="card-badge badge-sale">7.1 SPATIAL</div>
+          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
           <div class="card-image-wrap">
             <img src="Assets/head3.png" alt="ThunderAudio Void 7.1 Pro Headset">
           </div>
@@ -416,8 +402,8 @@
 
         <!-- Product 8: Battlestation PC -->
         <div class="product-card" data-category="pc">
-          <div class="card-badge badge-limited">🚀 ULTRA TIER</div>
-          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist">♥</button>
+          <div class="card-badge badge-limited">ULTRA TIER</div>
+          <button class="wishlist-btn" aria-label="Save to wishlist" title="Wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
           <div class="card-image-wrap">
             <img src="Assets/pc.png" alt="Thunder Titan RTX Gaming PC">
           </div>
@@ -472,15 +458,15 @@
           <div class="cinema-hud-top">
             <span class="cinema-badge live"><span class="dot"></span> 4K 60FPS REEL</span>
             <div class="cinema-controls">
-              <button class="cinema-ctrl-btn video-mute-btn" data-video="vid-astro" title="Toggle Sound">
-                <span class="sound-icon">🔇</span>
+              <button class="cinema-ctrl-btn video-mute-btn" data-video="vid-astro" title="Toggle Sound" aria-label="Toggle video sound">
+                <span class="sound-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
               </button>
-              <button class="cinema-ctrl-btn video-play-btn" data-video="vid-astro" title="Play / Pause">
-                <span class="play-icon">⏸️</span>
+              <button class="cinema-ctrl-btn video-play-btn" data-video="vid-astro" title="Play / Pause" aria-label="Play or pause video">
+                <span class="play-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg></span>
               </button>
             </div>
           </div>
-          <video id="vid-astro" src="Assets/Astro%20Bot%20PS5.mp4" autoplay muted loop playsinline></video>
+          <video id="vid-astro" src="Assets/Astro%20Bot%20PS5.mp4" autoplay muted loop playsinline preload="metadata"></video>
           <div class="cinema-media-overlay"></div>
         </div>
         <div class="cinema-content">
@@ -523,15 +509,15 @@
           <div class="cinema-hud-top">
             <span class="cinema-badge pro"><span class="dot"></span> PRO ESPORTS TELEMETRY</span>
             <div class="cinema-controls">
-              <button class="cinema-ctrl-btn video-mute-btn" data-video="vid-control" title="Toggle Sound">
-                <span class="sound-icon">🔇</span>
+              <button class="cinema-ctrl-btn video-mute-btn" data-video="vid-control" title="Toggle Sound" aria-label="Toggle video sound">
+                <span class="sound-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
               </button>
-              <button class="cinema-ctrl-btn video-play-btn" data-video="vid-control" title="Play / Pause">
-                <span class="play-icon">⏸️</span>
+              <button class="cinema-ctrl-btn video-play-btn" data-video="vid-control" title="Play / Pause" aria-label="Play or pause video">
+                <span class="play-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg></span>
               </button>
             </div>
           </div>
-          <video id="vid-control" src="Assets/PS_CONTROL.mp4" autoplay muted loop playsinline></video>
+          <video id="vid-control" src="Assets/PS_CONTROL.mp4" autoplay muted loop playsinline preload="metadata"></video>
           <div class="cinema-media-overlay"></div>
         </div>
         <div class="cinema-content">
@@ -570,111 +556,15 @@
     </div>
   </section>
 
-  <section id="about" class="about-section">
-    <div class="about-container">
-      <div class="about-grid">
-        <!-- Left Col: Story & Pillars -->
-        <div class="about-info-col">
-          <div class="section-tag"><span class="tag-pulse"></span> THE ESPORTS STANDARD</div>
-          <h2 class="about-heading">Forged in Battle.<br><span class="gradient-text">Engineered for Dominance.</span>
-          </h2>
-          <p class="about-lead">At Thunder Gear, we build weapons for the milliseconds that divide legendary champions
-            from runner-ups. Every sensor curve, switch tension, and chassis angle is rigorously benchmarked alongside
-            tier-1 esports athletes.</p>
-
-          <div class="about-pillars">
-            <div class="pillar-item">
-              <div class="pillar-icon">⚡</div>
-              <div class="pillar-text">
-                <h4>0.12ms Gen-3 Optical Triggers</h4>
-                <p>Zero debounce delay and instant speed of light actuation with 90M click durability.</p>
-              </div>
-            </div>
-
-            <div class="pillar-item">
-              <div class="pillar-icon">🎯</div>
-              <div class="pillar-text">
-                <h4>8000Hz HyperPolling Engine</h4>
-                <p>Transmits up to 8x more data per millisecond to deliver unprecedented pointer fluidity.</p>
-              </div>
-            </div>
-
-            <div class="pillar-item">
-              <div class="pillar-icon">🛡️</div>
-              <div class="pillar-text">
-                <h4>49g Magnesium Exoskeleton</h4>
-                <p>Aerospace-grade structural rigidity engineered with ultra-low inertia for lightning flicks.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Col: Live Telemetry & Pro Proof -->
-        <div class="about-telemetry-col">
-          <div class="telemetry-card">
-            <div class="telemetry-header">
-              <div class="telemetry-title">
-                <span class="live-dot"></span>
-                <span>TELEMETRY METRICS</span>
-              </div>
-              <span class="telemetry-badge">PRO V2.4</span>
-            </div>
-
-            <div class="telemetry-stats-grid">
-              <div class="tele-stat">
-                <span class="tele-val">8,000<small>Hz</small></span>
-                <span class="tele-lbl">Polling Rate</span>
-                <div class="tele-bar">
-                  <div class="tele-fill" style="width: 100%;"></div>
-                </div>
-              </div>
-
-              <div class="tele-stat">
-                <span class="tele-val">&lt; 0.12<small>ms</small></span>
-                <span class="tele-lbl">Input Latency</span>
-                <div class="tele-bar">
-                  <div class="tele-fill" style="width: 98%;"></div>
-                </div>
-              </div>
-
-              <div class="tele-stat">
-                <span class="tele-val">49<small>g</small></span>
-                <span class="tele-lbl">Ultra Weight</span>
-                <div class="tele-bar">
-                  <div class="tele-fill" style="width: 95%;"></div>
-                </div>
-              </div>
-
-              <div class="tele-stat">
-                <span class="tele-val">90M</span>
-                <span class="tele-lbl">Switch Lifespan</span>
-                <div class="tele-bar">
-                  <div class="tele-fill" style="width: 100%;"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="pro-endorsement">
-              <div class="endorse-badge">🏆 OFFICIAL ESPORTS PARTNER</div>
-              <p>Trusted in Tier-1 Global Tournaments across CS2, Valorant, Apex Legends & Rocket League.</p>
-              <div class="warranty-stamp">
-                <span>🛡️ 2-YEAR ZERO-LAG REPLACEMENT WARRANTY</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== REDESIGNED MODERN AUTH MODALS ===== -->
   <!-- LOGIN MODAL -->
   <div id="login-modal" class="modal">
     <div class="modal-overlay"></div>
     <div class="modal-card auth-card">
+      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
 
       <div class="auth-header">
-        <div class="auth-logo-badge">⚡</div>
+        <div class="auth-logo-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
         <h2>Welcome Back</h2>
         <p class="modal-subtitle">Access your Thunder Gear battle station & saved loadouts</p>
       </div>
@@ -732,7 +622,7 @@
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
             <input type="password" id="login-password" placeholder="••••••••" required>
-            <button type="button" class="pwd-toggle" aria-label="Toggle password visibility">👁️</button>
+            <button type="button" class="pwd-toggle" aria-label="Toggle password visibility"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
           </div>
         </div>
 
@@ -757,7 +647,7 @@
       <button id="signup-close" class="modal-close" aria-label="Close">&times;</button>
 
       <div class="auth-header">
-        <div class="auth-logo-badge">⚡</div>
+        <div class="auth-logo-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
         <h2>Join Thunder Elite</h2>
         <p class="modal-subtitle">Unlock 15% discount, tournament drops & pro loadouts</p>
       </div>
@@ -797,7 +687,7 @@
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
             <input type="password" id="signup-password" placeholder="••••••••" minlength="6" required>
-            <button type="button" class="pwd-toggle" aria-label="Toggle password visibility">👁️</button>
+            <button type="button" class="pwd-toggle" aria-label="Toggle password visibility"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
           </div>
         </div>
 
@@ -815,7 +705,7 @@
 
         <p id="signup-error" class="form-error"></p>
         <button type="submit" class="modal-submit">
-          <span>Create Gamer Account ⚡</span>
+          <span>Create Gamer Account</span>
         </button>
       </form>
 
@@ -829,21 +719,21 @@
     <div class="newsletter-strip">
       <div class="newsletter-container">
         <div class="newsletter-info">
-          <span class="newsletter-badge">⚡ VIP CLUB</span>
+          <span class="newsletter-badge">VIP CLUB</span>
           <h3>Join The Thunder Elite</h3>
           <p>Get <strong>15% OFF</strong> your first order, private member flash drops, and tournament updates.</p>
         </div>
-        <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault();">
+        <form class="newsletter-form" id="newsletter-form">
           <div class="newsletter-input-group">
             <svg class="mail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
             </svg>
-            <input type="email" id="newsletter-email" placeholder="Enter your gamer email..." required>
-            <button type="submit" id="newsletter-btn" class="newsletter-btn">Subscribe ⚡</button>
+            <input type="email" id="newsletter-email" aria-label="Email address" placeholder="Enter your gamer email..." required>
+            <button type="submit" id="newsletter-btn" class="newsletter-btn">Subscribe</button>
           </div>
-          <span class="newsletter-privacy">🛡️ No spam ever. Unsubscribe anytime.</span>
+          <span class="newsletter-privacy">No spam ever. Unsubscribe anytime.</span>
         </form>
       </div>
     </div>
